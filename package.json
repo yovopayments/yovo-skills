@@ -1,0 +1,21 @@
+{
+  "name": "yovo-skills",
+  "private": true,
+  "type": "module",
+  "description": "Agent skills for integrating the Yovo Payments API (/v1)",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "check:snippets": "node scripts/check-snippets.mjs",
+    "test": "node --test \"tests/*.test.mjs\"",
+    "check": "npm run validate && npm run check:snippets && npm test",
+    "bump-version": "node scripts/bump-version.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yovopayments/yovo-skills.git"
+  }
+}
