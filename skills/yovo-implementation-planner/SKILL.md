@@ -29,7 +29,7 @@ Look first; ask only what the code cannot tell you.
 - Existing payments: grep for payment SDKs, `checkout`, `webhook`, `subscription`, `price_`, `plan`, billing portal routes. A migration reuses existing order/plan tables and webhook routes.
 - Auth/accounts: user vs team billing; where a "billing account" would live.
 - Deployment: public HTTPS URL for webhooks? Serverless (route handlers) vs long-running server? Background job system?
-- yovo already present: `@yovo/node`, `yovo` (Python), `yovo-go`, `@yovopayments/checkout`, `YOVO_*` env vars.
+- yovo already present: `@yovopayments/node`, `yovo` (Python), `yovo-go`, `@yovopayments/checkout`, `YOVO_*` env vars.
 
 ## Step 2 - Ask only the missing decisions (one at a time)
 

@@ -25,7 +25,7 @@ Review an existing codebase's yovo integration and report concrete bugs and secu
 
 Search the repository before reviewing:
 
-- Dependencies and SDKs: `@yovo/node`, `@yovopayments/checkout`, `yovo` (Python), `github.com/yovopayments/yovo-go`, or raw HTTP calls to `pay-sandbox.yovo.de` / `pay.yovo.de`.
+- Dependencies and SDKs: `@yovopayments/node`, `@yovopayments/checkout`, `yovo` (Python), `github.com/yovopayments/yovo-go`, or raw HTTP calls to `pay-sandbox.yovo.de` / `pay.yovo.de`.
 - Environment variables and secrets: `YOVO_`, `sk_test_`, `sk_live_`, `pk_test_`, `pk_live_`, `whsec_`. Check whether any `.env` file with values is tracked in git.
 - Routes and handlers: checkout creation, return/success pages, webhook endpoints (`Yovo-Signature`, `webhooks/yovo`), billing portal routes, refund routes, and database schema/migrations for orders, subscriptions, and processed events.
 
@@ -74,7 +74,7 @@ Only audit areas the codebase actually implements. Do not invent findings you ca
 - Missing `Yovo-Version` header on raw HTTP calls or not logging `Request-Id` on errors.
 - Retrying `4xx` errors unchanged (except `409 idempotency_in_progress` and `429` respecting `retry_after`).
 - Missing periodic reconciliation job (`GET /events` or `GET /payments`) for missed webhooks.
-- `@yovo/node` deep camelCase metadata mismatch when non-Node services read the same `metadata` keys.
+- `@yovopayments/node` deep camelCase metadata mismatch when non-Node services read the same `metadata` keys.
 
 ## Step 3 - Report format
 

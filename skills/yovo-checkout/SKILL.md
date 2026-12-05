@@ -23,7 +23,7 @@ metadata:
 
 A **Checkout Session** (`cs_…`) is the only way money enters yovo. Your server creates it; the shopper pays on a yovo-hosted page (`url`) or inside a yovo component on your page (`client_secret`). Card data, 3-D Secure, wallets, and bank redirects all happen inside yovo's UI, never in your code.
 
-Before writing code, inspect the project for existing yovo clients/SDKs (`@yovo/node`, `yovo`, `yovo-go`, `@yovopayments/checkout`), framework boundaries, and env vars (`YOVO_SECRET_KEY`, `YOVO_PUBLISHABLE_KEY`). Keys, headers, and SDK setup live in `yovo-best-practices`.
+Before writing code, inspect the project for existing yovo clients/SDKs (`@yovopayments/node`, `yovo`, `yovo-go`, `@yovopayments/checkout`), framework boundaries, and env vars (`YOVO_SECRET_KEY`, `YOVO_PUBLISHABLE_KEY`). Keys, headers, and SDK setup live in `yovo-best-practices`.
 
 ## Pick the surface
 

@@ -23,7 +23,7 @@ metadata:
 
 Money is asynchronous. A redirect or a browser event says the shopper finished a page; only a webhook says money moved. Every yovo integration needs one webhook endpoint that verifies signatures, deduplicates, and drives fulfillment.
 
-Before writing code, inspect the project for its server framework, ORM/DB, existing webhook routes, and whether `@yovo/node`, `yovo`, or `yovo-go` is installed. Keys and general rules live in `yovo-best-practices`.
+Before writing code, inspect the project for its server framework, ORM/DB, existing webhook routes, and whether `@yovopayments/node`, `yovo`, or `yovo-go` is installed. Keys and general rules live in `yovo-best-practices`.
 
 ## The handler contract
 

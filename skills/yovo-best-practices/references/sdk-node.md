@@ -1,12 +1,12 @@
-# Node.js / TypeScript SDK (`@yovo/node`)
+# Node.js / TypeScript SDK (`@yovopayments/node`)
 
-Requires Node.js 18+. Verify registry availability (`npm view @yovo/node version`) before adding it to `package.json`; otherwise use the raw HTTP client in `references/authentication.md`.
+Requires Node.js 18+. Install with `npm i @yovopayments/node`. If the package cannot be resolved, use the raw HTTP client in `references/authentication.md`.
 
 ## Setup
 
 ```ts
 // lib/yovo.ts - server only
-import Yovo from "@yovo/node";
+import Yovo from "@yovopayments/node";
 
 export const yovo = new Yovo(process.env.YOVO_SECRET_KEY!, {
   publishableKey: process.env.YOVO_PUBLISHABLE_KEY, // sent as X-Publishable-Key (required by /v1)
@@ -19,13 +19,13 @@ export const yovo = new Yovo(process.env.YOVO_SECRET_KEY!, {
 - Always pass `publishableKey` — `/v1` requires both `X-Publishable-Key` and `X-Secret-Key`.
 - Host is inferred automatically from the secret key (`sk_test_` → sandbox, `sk_live_` → live).
 - **camelCase in, camelCase out.** Request params are converted to `snake_case` on the wire; responses are converted to `camelCase` (`session.clientSecret`, `session.paymentStatus`).
-- **Metadata casing caveat:** `@yovo/node` converts keys deeply, including inside `metadata` (`{ orderId: "123" }` becomes `order_id` on the wire and `orderId` when read back). Use single-word lowercase keys (`order`, `account`) if non-Node services read the same metadata.
+- **Metadata casing caveat:** `@yovopayments/node` converts keys deeply, including inside `metadata` (`{ orderId: "123" }` becomes `order_id` on the wire and `orderId` when read back). Use single-word lowercase keys (`order`, `account`) if non-Node services read the same metadata.
 - Pass `{ idempotencyKey }` as the final options argument on create/mutate calls.
 
 ## Example: hosted checkout session
 
 ```ts
-import Yovo from "@yovo/node";
+import Yovo from "@yovopayments/node";
 
 const yovo = new Yovo(process.env.YOVO_SECRET_KEY!, {
   publishableKey: process.env.YOVO_PUBLISHABLE_KEY,
@@ -52,7 +52,7 @@ For embedded checkout, set `uiMode: "embedded"` and `returnUrl` (never `successU
 Verify on the **raw** request body (`string | Buffer`), before JSON parsing:
 
 ```ts
-import Yovo, { SignatureVerificationError } from "@yovo/node";
+import Yovo, { SignatureVerificationError } from "@yovopayments/node";
 
 const yovo = new Yovo(process.env.YOVO_SECRET_KEY!, {
   publishableKey: process.env.YOVO_PUBLISHABLE_KEY,
@@ -77,10 +77,10 @@ export function parseYovoWebhook(rawBody: string | Buffer, sigHeader: string) {
 
 ## Errors
 
-Catch `APIError` (or base `YovoError`) from `@yovo/node`:
+Catch `APIError` (or base `YovoError`) from `@yovopayments/node`:
 
 ```ts
-import { APIError } from "@yovo/node";
+import { APIError } from "@yovopayments/node";
 
 try {
   // await yovo.checkout.sessions.create(...)
@@ -109,4 +109,4 @@ try {
 | `yovo.promotionCodes` | `create(params, opts?)`, `retrieve(id)`, `list(params?)` |
 | `yovo.webhooks` | `constructEvent(rawBody, sigHeader, secret, toleranceSeconds?)` |
 
-Not in `@yovo/node` yet — call over HTTP (`references/authentication.md`): `GET /refunds`, `PATCH /promotion_codes/{id}`, `/checkout/styles`, `/events` + `/events/{id}/resend`, `POST /webhook_endpoints/{id}/test`.
+Not in `@yovopayments/node` yet — call over HTTP (`references/authentication.md`): `GET /refunds`, `PATCH /promotion_codes/{id}`, `/checkout/styles`, `/events` + `/events/{id}/resend`, `POST /webhook_endpoints/{id}/test`.

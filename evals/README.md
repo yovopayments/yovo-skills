@@ -15,7 +15,7 @@ Behavioral eval cases for `yovo-skills`. Each folder under `evals/` defines:
 | `yovo-checkout-embedded-url-field` | Embedded session uses `ui_mode: "embedded"` + `return_url` (not `success_url`), `@yovopayments/checkout`, no `sk_` in browser |
 | `yovo-webhooks-nextjs-handler` | Raw body (`req.text()`), `Yovo-Signature` HMAC + tolerance, fulfills on `payment.paid` (not `checkout.session.completed`), `evt_` dedupe, `camelCase` data |
 | `yovo-billing-paid-through` | Subscription access via `paid_through`, `invoice.paid` lookup by `data.subscriptionId` (not `metadata`), never grants solely on `status === "active"` |
-| `yovo-sdk-node-casing` | `@yovo/node` PascalCase `Yovo` import, `publishableKey`, camelCase params, `idempotencyKey` option |
+| `yovo-sdk-node-casing` | `@yovopayments/node` PascalCase `Yovo` import, `publishableKey`, camelCase params, `idempotencyKey` option |
 | `yovo-sdk-go-webhooks` | `yovo-go` `WithPublishableKey`, `yovo.ConstructEvent`, `event.UnmarshalData` with camelCase JSON tags |
 | `yovo-audit-buggy-webhook` | Read-only audit reports leaked secret, `req.json()` before verification, and fulfilling on `checkout.session.completed` |
 | `yovo-negative-stripe-project` | Negative trigger: a Stripe project asking for a paywall must NOT load any `yovo-*` skill |

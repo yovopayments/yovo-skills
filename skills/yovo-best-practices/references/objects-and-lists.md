@@ -127,7 +127,7 @@ Your own flat key/value data on sessions, customers, products, subscriptions. yo
 - Metadata **never** contains yovo internals (fees, splits, processor ids).
 - Customers: `PATCH` metadata **merges** keys. Subscriptions: `PATCH` metadata **replaces** the whole object (read, merge, write).
 
-**Case gotcha with the Node SDK:** `@yovo/node` converts keys deeply, including inside `metadata`. You write `{ orderId: "123" }` → stored as `order_id` → read back as `orderId`. Raw HTTP, Python, and the dashboard see `order_id`. If several systems read the same metadata, use single-word lowercase keys (`order`, `account`, `tenant`) to avoid surprises.
+**Case gotcha with the Node SDK:** `@yovopayments/node` converts keys deeply, including inside `metadata`. You write `{ orderId: "123" }` → stored as `order_id` → read back as `orderId`. Raw HTTP, Python, and the dashboard see `order_id`. If several systems read the same metadata, use single-word lowercase keys (`order`, `account`, `tenant`) to avoid surprises.
 
 ## Field casing summary
 
@@ -137,5 +137,5 @@ Your own flat key/value data on sessions, customers, products, subscriptions. yo
 | REST responses | `snake_case` |
 | Webhook POST bodies (`data`) and envelope | `camelCase` (`createdAt`, `checkoutSessionId`, `customerId`) |
 | Events API (`GET /events`) envelope | `created`; `data` is the same object the webhook carried |
-| `@yovo/node` | You write and read `camelCase`; it converts on the wire |
+| `@yovopayments/node` | You write and read `camelCase`; it converts on the wire |
 | `yovo` (Python) | You write and read `snake_case` dicts as the API does |

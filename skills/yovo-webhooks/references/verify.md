@@ -44,7 +44,7 @@ export function verifyYovoSignature(rawBody: string | Buffer, header: string | n
 }
 ```
 
-With `@yovo/node` installed instead: `yovo.webhooks.constructEvent(rawBody, header, secret)` verifies and returns the parsed event (and converts keys to camelCase, which webhook payloads already are, except metadata keys - see hub `objects-and-lists.md`). It throws `SignatureVerificationError` on failure.
+With `@yovopayments/node` installed instead: `yovo.webhooks.constructEvent(rawBody, header, secret)` verifies and returns the parsed event (and converts keys to camelCase, which webhook payloads already are, except metadata keys - see hub `objects-and-lists.md`). It throws `SignatureVerificationError` on failure.
 
 ### Express
 

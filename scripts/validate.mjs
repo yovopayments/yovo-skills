@@ -22,7 +22,7 @@ const SOFT_LINE_LIMIT = 220;
 const HARD_LINE_LIMIT = 350;
 
 const BANNED_PATTERNS = [
-  { literal: 'import yovo from "@yovo/node"', reason: 'use `import Yovo from "@yovo/node"` (PascalCase class)' },
+  { literal: 'import yovo from "@yovopayments/node"', reason: 'use `import Yovo from "@yovopayments/node"` (PascalCase class)' },
   { literal: "new yovo(", reason: "use `new Yovo(...)` (PascalCase class)" },
   { literal: "from yovo import yovo", reason: "use `from yovo import Yovo` (PascalCase class)" },
   { literal: "/.well-known/skills/", reason: "skills moved to yovopayments/yovo-skills; remove old docs.yovo.de/.well-known/skills/ URL" },

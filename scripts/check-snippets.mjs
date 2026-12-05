@@ -127,7 +127,7 @@ function checkTsSnippets(snippets) {
   const sdkSnippets = snippets.filter((s) => {
     const imports = [...s.code.matchAll(/^\s*import\s+[\s\S]*?from\s+["']([^"']+)["']/gm)].map((m) => m[1]);
     if (imports.length === 0) return false;
-    return imports.every((spec) => spec === "@yovo/node" || spec.startsWith("node:"));
+    return imports.every((spec) => spec === "@yovopayments/node" || spec.startsWith("node:"));
   });
 
   if (!tscBin || !hasLocalNodeSdk || sdkSnippets.length === 0) {
@@ -164,7 +164,7 @@ function checkTsSnippets(snippets) {
       types: ["node"],
       typeRoots: [nodeTypesDir],
       paths: {
-        "@yovo/node": [path.join(nodeSdkRoot, "src", "index.ts")],
+        "@yovopayments/node": [path.join(nodeSdkRoot, "src", "index.ts")],
       },
     },
     include: ["*.ts"],

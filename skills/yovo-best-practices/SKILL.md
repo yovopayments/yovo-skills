@@ -3,7 +3,7 @@ name: yovo-best-practices
 description: >-
   Default guide for integrating the yovo Payments API (/v1) into an
   application: choosing flows, API keys and headers, idempotency, errors and
-  retries, sandbox vs live, SDKs (@yovo/node, yovo for Python, yovo-go,
+  retries, sandbox vs live, SDKs (@yovopayments/node, yovo for Python, yovo-go,
   @yovopayments/checkout) vs raw HTTP, and fulfillment rules. Use when: planning,
   writing, modifying, testing, or debugging code that calls yovo, handles yovo
   webhooks, or mentions pk_test_/sk_test_ keys, cs_/pay_/sub_/inv_ ids, or
@@ -26,7 +26,7 @@ This skill is the entry point. It holds the rules that apply to every integratio
 ## Inspect the project first
 
 Look before writing code or adding packages:
-- Check language/framework, existing payment code, and whether `@yovo/node`, `yovo`, `github.com/yovopayments/yovo-go`, or `@yovopayments/checkout` is already installed.
+- Check language/framework, existing payment code, and whether `@yovopayments/node`, `yovo`, `github.com/yovopayments/yovo-go`, or `@yovopayments/checkout` is already installed.
 - Check existing `YOVO_*` env var names (read names only; never print secret values) and reuse any existing yovo client or webhook route instead of creating duplicates.
 
 ## Facts to get right
