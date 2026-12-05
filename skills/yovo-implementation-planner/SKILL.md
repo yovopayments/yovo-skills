@@ -29,14 +29,14 @@ Look first; ask only what the code cannot tell you.
 - Existing payments: grep for payment SDKs, `checkout`, `webhook`, `subscription`, `price_`, `plan`, billing portal routes. A migration reuses existing order/plan tables and webhook routes.
 - Auth/accounts: user vs team billing; where a "billing account" would live.
 - Deployment: public HTTPS URL for webhooks? Serverless (route handlers) vs long-running server? Background job system?
-- yovo already present: `@yovo/node`, `yovo` (Python), `yovo-go`, `@yovo/checkout-js`, `YOVO_*` env vars.
+- yovo already present: `@yovo/node`, `yovo` (Python), `yovo-go`, `@yovopayments/checkout`, `YOVO_*` env vars.
 
 ## Step 2 - Ask only the missing decisions (one at a time)
 
 Use the agent's question tool if available. Typical questions, in priority order; skip any the code already answers:
 
 1. **What is being sold?** One-time purchases (goods, tickets, credits) / recurring plans (SaaS, memberships) / both / just saving cards for later.
-2. **Checkout surface?** Redirect to a yovo-hosted page (fastest, works everywhere) / embedded in your own page (requires `@yovo/checkout-js`; check availability with `npm view @yovo/checkout-js version`). Default: hosted.
+2. **Checkout surface?** Redirect to a yovo-hosted page (fastest, works everywhere) / embedded in your own page (requires `@yovopayments/checkout`; check availability with `npm view @yovopayments/checkout version`). Default: hosted.
 3. **Who pays?** Signed-in users (create yovo customers up front) / guests (email on the checkout page).
 4. **Self-service billing?** Use the yovo billing portal (recommended) / build your own screens / not needed.
 5. **Post-payment operations needed now?** Refunds from an admin tool, dispute alerts, invoice history.

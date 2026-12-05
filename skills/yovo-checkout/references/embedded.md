@@ -1,14 +1,14 @@
-# Embedded checkout (`@yovo/checkout-js`)
+# Embedded checkout (`@yovopayments/checkout`)
 
 Same Checkout Session, mounted into a `<div>` on your page instead of a redirect. Card fields, 3-D Secure, and wallets still run inside yovo's component. Fulfillment is unchanged: `payment.paid` webhook.
 
 ## Availability check (do this first)
 
 ```bash
-npm view @yovo/checkout-js version
+npm view @yovopayments/checkout version
 ```
 
-If this fails, the loader is not publicly available yet. Do not add the dependency; implement hosted checkout instead (`hosted.md`) and tell the user embedded checkout requires the `@yovo/checkout-js` package from yovo. If the user already has the package or a vendored shell from yovo, continue.
+If this fails, the loader is not publicly available yet. Do not add the dependency; implement hosted checkout instead (`hosted.md`) and tell the user embedded checkout requires the `@yovopayments/checkout` package from yovo. If the user already has the package or a vendored shell from yovo, continue.
 
 ## 1. Server: create an embedded session
 
@@ -46,7 +46,7 @@ return Response.json({
 ## 2. Browser: mount
 
 ```ts
-import { loadYovo } from "@yovo/checkout-js";
+import { loadYovo } from "@yovopayments/checkout";
 
 const { clientSecret, returnUrl } = await fetch("/api/checkout/embedded", { method: "POST", body: JSON.stringify({ cartId }) }).then((r) => r.json());
 
@@ -103,7 +103,7 @@ Methods: `mount(target)`, `unmount()`, `destroy()`, `on(type, handler)` → retu
 ```tsx
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { loadYovo } from "@yovo/checkout-js";
+import { loadYovo } from "@yovopayments/checkout";
 
 export function YovoEmbeddedCheckout(props: {
  clientSecret: string;

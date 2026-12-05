@@ -48,7 +48,7 @@ mkdir -p .agents/skills && cp -R /tmp/yovo-skills/skills/* .agents/skills/
 | Skill | Purpose |
 | --- | --- |
 | [`yovo-best-practices`](skills/yovo-best-practices) | Start here. Core rules, keys and headers, idempotency, errors and retries, IDs and pagination, SDK references (`@yovo/node`, `yovo`, `yovo-go`, or raw HTTP), test plan, and go-live checklist. |
-| [`yovo-checkout`](skills/yovo-checkout) | Taking money: hosted checkout, embedded checkout (`@yovo/checkout-js`), setup mode (save a card), promotion codes, checkout styles, payments lookup, refunds, and disputes. |
+| [`yovo-checkout`](skills/yovo-checkout) | Taking money: hosted checkout, embedded checkout (`@yovopayments/checkout`), setup mode (save a card), promotion codes, checkout styles, payments lookup, refunds, and disputes. |
 | [`yovo-webhooks`](skills/yovo-webhooks) | `Yovo-Signature` verification (Node, Python, Go, PHP + common frameworks), full event catalog, idempotent fulfillment, endpoints/events API, and a zero-dependency local webhook tester (`scripts/send-test-event.mjs`). |
 | [`yovo-billing`](skills/yovo-billing) | Recurring billing: subscriptions, renewals, invoices and PDFs, billing portal, saved payment methods, products, and customers. |
 | [`yovo-implementation-planner`](skills/yovo-implementation-planner) | Plans a full integration before writing code: inspects the codebase, asks only missing product decisions, maps flows to endpoints/events/tables, and includes a provider migration map. |

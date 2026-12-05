@@ -25,7 +25,7 @@ Review an existing codebase's yovo integration and report concrete bugs and secu
 
 Search the repository before reviewing:
 
-- Dependencies and SDKs: `@yovo/node`, `@yovo/checkout-js`, `yovo` (Python), `github.com/yovopayments/yovo-go`, or raw HTTP calls to `pay-sandbox.yovo.de` / `pay.yovo.de`.
+- Dependencies and SDKs: `@yovo/node`, `@yovopayments/checkout`, `yovo` (Python), `github.com/yovopayments/yovo-go`, or raw HTTP calls to `pay-sandbox.yovo.de` / `pay.yovo.de`.
 - Environment variables and secrets: `YOVO_`, `sk_test_`, `sk_live_`, `pk_test_`, `pk_live_`, `whsec_`. Check whether any `.env` file with values is tracked in git.
 - Routes and handlers: checkout creation, return/success pages, webhook endpoints (`Yovo-Signature`, `webhooks/yovo`), billing portal routes, refund routes, and database schema/migrations for orders, subscriptions, and processed events.
 

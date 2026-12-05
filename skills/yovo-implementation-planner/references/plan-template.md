@@ -56,7 +56,7 @@ Copy this structure. Replace every `<…>` with concrete values from the project
 <Copy the relevant rows from yovo-best-practices → testing-and-go-live.md: happy path, success page before webhook, duplicate event, bad signature, decline, expiry, refund, renewal, failed renewal.>
 
 ## Out of scope / follow-ups
-- <e.g. embedded checkout once @yovo/checkout-js is available; refunds admin UI>
+- <e.g. embedded checkout once @yovopayments/checkout is available; refunds admin UI>
 ```
 
 Checklist before presenting the plan:

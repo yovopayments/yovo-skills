@@ -57,7 +57,7 @@ If you hit `401`, you mixed test and live keys or used the wrong base URL. If yo
 
 Run the `yovo-audit` skill over your integration before switching to live keys, then verify:
 
-1. **Keys:** live `pk_live_` / `sk_live_` in the production secret manager only (SDKs and `@yovo/checkout-js` follow the key to the live host).
+1. **Keys:** live `pk_live_` / `sk_live_` in the production secret manager only (SDKs and `@yovopayments/checkout` follow the key to the live host).
 2. **Webhook endpoint:** create a **separate live endpoint** (live and sandbox are separate environments; a sandbox endpoint does not receive live events). Store its own live `whsec_…`.
 3. **Enabled events:** at minimum `payment.paid`, `payment.processing`, `payment.failed`; plus `invoice.*` and `subscription.*` for subscriptions; `refund.*` / `payment.refund*` and `payment.dispute.*` if you refund or need dispute alerts.
 4. **HTTPS URLs:** `success_url`, `return_url`, `cancel_url`, portal `return_url`, webhook URL are all absolute `https://` on your production domain.

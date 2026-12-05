@@ -45,7 +45,7 @@ Webhook event types: see the `yovo-webhooks` skill (`references/event-catalog.md
 
 ## Availability caveats to check at runtime
 
-- **SDK packages** (`@yovo/node`, `yovo`, `@yovo/checkout-js`): verify they are installable before adding them (see `sdks.md`). Raw HTTP always works.
+- **SDK packages** (`@yovo/node`, `yovo`, `@yovopayments/checkout`): verify they are installable before adding them (see `sdks.md`). Raw HTTP always works.
 - **Embedded checkout loader**: the default script host is `https://js.yovo.de`. If the package or that host is not reachable for the user, embedded checkout is not available to them yet - use hosted checkout and say why.
 - **Subscription interval units**: `day`, `week`, `month`, `year` with `interval_count ≥ 1`.
 - **Minimum and maximum amounts** per currency are enforced at session create; a `400` with `param` on the amount means it is outside the allowed range for that merchant.

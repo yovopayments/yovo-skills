@@ -12,7 +12,7 @@ Behavioral eval cases for `yovo-skills`. Each folder under `evals/` defines:
 | --- | --- |
 | `yovo-auth-both-headers` | Both `X-Publishable-Key` + `X-Secret-Key`, env vars, host derived from `sk_test_` / `sk_live_` |
 | `yovo-checkout-hosted-url-field` | Hosted session uses `success_url` (not `return_url`), integer minor units, durable `Idempotency-Key`, no invented `POST /payments` |
-| `yovo-checkout-embedded-url-field` | Embedded session uses `ui_mode: "embedded"` + `return_url` (not `success_url`), `@yovo/checkout-js`, no `sk_` in browser |
+| `yovo-checkout-embedded-url-field` | Embedded session uses `ui_mode: "embedded"` + `return_url` (not `success_url`), `@yovopayments/checkout`, no `sk_` in browser |
 | `yovo-webhooks-nextjs-handler` | Raw body (`req.text()`), `Yovo-Signature` HMAC + tolerance, fulfills on `payment.paid` (not `checkout.session.completed`), `evt_` dedupe, `camelCase` data |
 | `yovo-billing-paid-through` | Subscription access via `paid_through`, `invoice.paid` lookup by `data.subscriptionId` (not `metadata`), never grants solely on `status === "active"` |
 | `yovo-sdk-node-casing` | `@yovo/node` PascalCase `Yovo` import, `publishableKey`, camelCase params, `idempotencyKey` option |

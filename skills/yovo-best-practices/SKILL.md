@@ -4,7 +4,7 @@ description: >-
   Default guide for integrating the yovo Payments API (/v1) into an
   application: choosing flows, API keys and headers, idempotency, errors and
   retries, sandbox vs live, SDKs (@yovo/node, yovo for Python, yovo-go,
-  @yovo/checkout-js) vs raw HTTP, and fulfillment rules. Use when: planning,
+  @yovopayments/checkout) vs raw HTTP, and fulfillment rules. Use when: planning,
   writing, modifying, testing, or debugging code that calls yovo, handles yovo
   webhooks, or mentions pk_test_/sk_test_ keys, cs_/pay_/sub_/inv_ ids, or
   Yovo-Signature. Read before specific yovo-* skills. NOT for: projects using
@@ -26,7 +26,7 @@ This skill is the entry point. It holds the rules that apply to every integratio
 ## Inspect the project first
 
 Look before writing code or adding packages:
-- Check language/framework, existing payment code, and whether `@yovo/node`, `yovo`, `github.com/yovopayments/yovo-go`, or `@yovo/checkout-js` is already installed.
+- Check language/framework, existing payment code, and whether `@yovo/node`, `yovo`, `github.com/yovopayments/yovo-go`, or `@yovopayments/checkout` is already installed.
 - Check existing `YOVO_*` env var names (read names only; never print secret values) and reuse any existing yovo client or webhook route instead of creating duplicates.
 
 ## Facts to get right
@@ -65,7 +65,7 @@ These prevent the bugs that cost merchants money. Apply them even if the user di
 | Decide architecture / "how do I integrate yovo?" | Implementation planner | `yovo-implementation-planner` skill |
 | Audit or review an existing yovo integration | Pre-ship audit | `yovo-audit` skill |
 | Take a one-time payment with a redirect | Hosted Checkout Session | `yovo-checkout` → `references/hosted.md` |
-| Keep the shopper on their own page | Embedded Checkout + `@yovo/checkout-js` | `yovo-checkout` → `references/embedded.md` |
+| Keep the shopper on their own page | Embedded Checkout + `@yovopayments/checkout` | `yovo-checkout` → `references/embedded.md` |
 | Save a card without charging / change card | `mode: "setup"` session | `yovo-checkout` → `references/setup-mode.md` |
 | Discount codes | Promotion codes | `yovo-checkout` → `references/promotion-codes.md` |
 | Brand the checkout | Checkout styles | `yovo-checkout` → `references/checkout-styles.md` |

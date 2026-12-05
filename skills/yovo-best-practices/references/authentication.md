@@ -17,7 +17,7 @@ Only the merchant's **server**. There is no OAuth and no browser-callable `/v1`.
 | Sandbox | `pk_test_…` / `sk_test_…` | `https://pay-sandbox.yovo.de/v1` |
 | Live | `pk_live_…` / `sk_live_…` | `https://pay.yovo.de/v1` |
 
-Sandbox and live have separate data and webhook endpoints. Mixing a test key with the live host (or the other way around) fails with `401 authentication_required`. Official SDKs and `@yovo/checkout-js` pick the host from the key prefix (`sk_test_` / `pk_test_` → sandbox, `sk_live_` / `pk_live_` → live).
+Sandbox and live have separate data and webhook endpoints. Mixing a test key with the live host (or the other way around) fails with `401 authentication_required`. Official SDKs and `@yovopayments/checkout` pick the host from the key prefix (`sk_test_` / `pk_test_` → sandbox, `sk_live_` / `pk_live_` → live).
 
 ## Headers on every request
 

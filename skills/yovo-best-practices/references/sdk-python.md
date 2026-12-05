@@ -49,7 +49,7 @@ session = client.checkout.sessions.create(
 # redirect shopper to session["url"]
 ```
 
-For embedded checkout, set `"ui_mode": "embedded"` and `"return_url"` (never `"success_url"`), then mount `session["client_secret"]` with `@yovo/checkout-js` (`yovo-checkout` → `references/embedded.md`).
+For embedded checkout, set `"ui_mode": "embedded"` and `"return_url"` (never `"success_url"`), then mount `session["client_secret"]` with `@yovopayments/checkout` (`yovo-checkout` → `references/embedded.md`).
 
 ## Webhooks
 

@@ -4,12 +4,12 @@ Instructions for any contributor or coding agent modifying this repository.
 
 ## Structure
 
-Skills are organized by **workflow**, not by backend language. Backend SDK references live under `yovo-best-practices/references/` (`sdks.md`, `sdk-node.md`, `sdk-python.md`, `sdk-go.md`) so agents only load the language a project actually uses. `@yovo/checkout-js` lives under `yovo-checkout/references/embedded.md` because it is coupled to embedded Checkout Sessions.
+Skills are organized by **workflow**, not by backend language. Backend SDK references live under `yovo-best-practices/references/` (`sdks.md`, `sdk-node.md`, `sdk-python.md`, `sdk-go.md`) so agents only load the language a project actually uses. `@yovopayments/checkout` lives under `yovo-checkout/references/embedded.md` because it is coupled to embedded Checkout Sessions.
 
 ```text
 skills/
 ├── yovo-best-practices/          hub: rules, auth, errors, objects, SDKs, testing, go-live
-├── yovo-checkout/                hosted, embedded (@yovo/checkout-js), setup, promos, styles, refunds
+├── yovo-checkout/                hosted, embedded (@yovopayments/checkout), setup, promos, styles, refunds
 ├── yovo-billing/                 subscriptions, invoices, billing portal, customers, payment methods
 ├── yovo-webhooks/                verification, event catalog, fulfillment, endpoints API + test script
 ├── yovo-implementation-planner/  upfront integration planning + provider migration map

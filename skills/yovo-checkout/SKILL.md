@@ -2,12 +2,12 @@
 name: yovo-checkout
 description: >-
   Implements yovo Checkout Sessions end to end: hosted redirect checkout,
-  embedded checkout mounted with @yovo/checkout-js, subscription signup
+  embedded checkout mounted with @yovopayments/checkout, subscription signup
   sessions, saving a card without charging (mode setup), line items and
   products, promotion codes, checkout styles, expiring sessions, success and
   return pages, and post-payment operations (payments lookup, refunds,
   disputes). Use when: adding a "Pay"/"Buy"/"Checkout"/"Subscribe" button,
-  creating a cs_ session, mounting @yovo/checkout-js, building a thank-you page,
+  creating a cs_ session, mounting @yovopayments/checkout, building a thank-you page,
   applying promo codes, or refunding a yovo payment. NOT for: webhook signature
   verification and fulfillment handlers (yovo-webhooks), subscription lifecycle
   or billing portal (yovo-billing), pre-ship security audits (yovo-audit), or
@@ -23,16 +23,16 @@ metadata:
 
 A **Checkout Session** (`cs_…`) is the only way money enters yovo. Your server creates it; the shopper pays on a yovo-hosted page (`url`) or inside a yovo component on your page (`client_secret`). Card data, 3-D Secure, wallets, and bank redirects all happen inside yovo's UI, never in your code.
 
-Before writing code, inspect the project for existing yovo clients/SDKs (`@yovo/node`, `yovo`, `yovo-go`, `@yovo/checkout-js`), framework boundaries, and env vars (`YOVO_SECRET_KEY`, `YOVO_PUBLISHABLE_KEY`). Keys, headers, and SDK setup live in `yovo-best-practices`.
+Before writing code, inspect the project for existing yovo clients/SDKs (`@yovo/node`, `yovo`, `yovo-go`, `@yovopayments/checkout`), framework boundaries, and env vars (`YOVO_SECRET_KEY`, `YOVO_PUBLISHABLE_KEY`). Keys, headers, and SDK setup live in `yovo-best-practices`.
 
 ## Pick the surface
 
 | Need | `ui_mode` | Browser receives | Post-payment URL field | Read |
 | --- | --- | --- | --- | --- |
 | Simplest, works everywhere (plugins, no-code, mobile web views) | `hosted` (default) | `url` → redirect | `success_url` (+ optional `cancel_url`) | `references/hosted.md` |
-| Shopper stays on your page, checkout inside your layout | `embedded` | `client_secret` → mount with `@yovo/checkout-js` | `return_url` | `references/embedded.md` |
+| Shopper stays on your page, checkout inside your layout | `embedded` | `client_secret` → mount with `@yovopayments/checkout` | `return_url` | `references/embedded.md` |
 
-Default to **hosted** unless the user asks for an on-page form or the product clearly needs it. Before choosing embedded, confirm `@yovo/checkout-js` is installable (`npm view @yovo/checkout-js version`); if not, use hosted and tell the user why.
+Default to **hosted** unless the user asks for an on-page form or the product clearly needs it. Before choosing embedded, confirm `@yovopayments/checkout` is installable (`npm view @yovopayments/checkout version`); if not, use hosted and tell the user why.
 
 **URL field rule (enforced by the API):** hosted sessions take `success_url` and reject `return_url`; embedded sessions take `return_url` and reject `success_url`. Both expand `{CHECKOUT_SESSION_ID}`. Both must be absolute `https://` (plain `http://localhost` is accepted with test keys).
 
@@ -72,7 +72,7 @@ Then: webhook handler fulfills on `payment.paid` (`yovo-webhooks`), and `/checko
 3. Prefer catalog products (`line_items: [{ product: "prod_…", quantity }]`) for things you sell repeatedly; inline `name`/`amount`/`currency` is fine for dynamic carts (yovo mints a product behind the scenes).
 4. The success/return page and the embedded `complete` event are **UI signals only**.
 5. If the cart changes after you created a session, `POST /checkout/sessions/{id}/expire` and create a new one with a new idempotency key.
-6. Do not call yovo's internal `/pay/...` routes. Only `url` (hosted) or `@yovo/checkout-js` (embedded).
+6. Do not call yovo's internal `/pay/...` routes. Only `url` (hosted) or `@yovopayments/checkout` (embedded).
 7. **Stop after two failed attempts:** if a session create or embed mount fails twice, read the full error (`code`, `message`, `param`, `Request-Id`) and change the approach instead of retrying blindly.
 
 ## References
@@ -80,7 +80,7 @@ Then: webhook handler fulfills on `payment.paid` (`yovo-webhooks`), and `/checko
 | File | Contents |
 | --- | --- |
 | `references/hosted.md` | Full hosted flow in Next.js, Express, Python; success/cancel pages; expiry |
-| `references/embedded.md` | `@yovo/checkout-js` install, mount, events, React component, CSP/CORS, redirect handling |
+| `references/embedded.md` | `@yovopayments/checkout` install, mount, events, React component, CSP/CORS, redirect handling |
 | `references/setup-mode.md` | Saving and replacing cards, then using `pm_…` for subscriptions |
 | `references/sessions-api.md` | Every create field, validation rules, response fields, two clocks |
 | `references/promotion-codes.md` | Creating codes, pre-applied vs shopper-entered, subscriptions durations |

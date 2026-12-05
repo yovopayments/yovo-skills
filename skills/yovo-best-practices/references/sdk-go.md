@@ -72,7 +72,7 @@ func createHostedCheckout(ctx context.Context) error {
 }
 ```
 
-For embedded checkout, set `UIMode: yovo.UIModeEmbedded` and `ReturnURL` (never `SuccessURL`), then mount `*sess.ClientSecret` with `@yovo/checkout-js` (`yovo-checkout` → `references/embedded.md`).
+For embedded checkout, set `UIMode: yovo.UIModeEmbedded` and `ReturnURL` (never `SuccessURL`), then mount `*sess.ClientSecret` with `@yovopayments/checkout` (`yovo-checkout` → `references/embedded.md`).
 
 ## Pagination and errors
 
