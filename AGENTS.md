@@ -60,7 +60,7 @@ Every skill should reinforce these operational rules (kept short):
 
 - Keep API field casing exact: `snake_case` for REST requests/responses, `camelCase` for webhook payloads (`data` and envelope `createdAt`), `camelCase` in/out for `@yovo/node`, `snake_case` dicts for Python `yovo`.
 - Never hardcode real secrets or suggest putting `sk_…` / `whsec_…` in client code or `NEXT_PUBLIC_*` / `VITE_*` / `REACT_APP_*` env vars.
-- When updating SDK snippets, verify them against `yovo-node`, `yovo-python`, `yovo-go`, and `yovo-checkout-js`.
+- When updating SDK snippets, verify them against `yovo-node`, `yovo-python`, `yovo-go`, and the published `@yovopayments/checkout` package (source repo: `yovo-checkout-js`).
 
 ## Checks
 

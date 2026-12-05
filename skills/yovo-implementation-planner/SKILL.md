@@ -36,7 +36,7 @@ Look first; ask only what the code cannot tell you.
 Use the agent's question tool if available. Typical questions, in priority order; skip any the code already answers:
 
 1. **What is being sold?** One-time purchases (goods, tickets, credits) / recurring plans (SaaS, memberships) / both / just saving cards for later.
-2. **Checkout surface?** Redirect to a yovo-hosted page (fastest, works everywhere) / embedded in your own page (requires `@yovopayments/checkout`; check availability with `npm view @yovopayments/checkout version`). Default: hosted.
+2. **Checkout surface?** Redirect to a yovo-hosted page (fastest, works everywhere) / embedded in your own page (`npm i @yovopayments/checkout`). Default: hosted.
 3. **Who pays?** Signed-in users (create yovo customers up front) / guests (email on the checkout page).
 4. **Self-service billing?** Use the yovo billing portal (recommended) / build your own screens / not needed.
 5. **Post-payment operations needed now?** Refunds from an admin tool, dispute alerts, invoice history.

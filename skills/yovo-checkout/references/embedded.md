@@ -2,13 +2,13 @@
 
 Same Checkout Session, mounted into a `<div>` on your page instead of a redirect. Card fields, 3-D Secure, and wallets still run inside yovo's component. Fulfillment is unchanged: `payment.paid` webhook.
 
-## Availability check (do this first)
+## Install
 
 ```bash
-npm view @yovopayments/checkout version
+npm i @yovopayments/checkout
 ```
 
-If this fails, the loader is not publicly available yet. Do not add the dependency; implement hosted checkout instead (`hosted.md`) and tell the user embedded checkout requires the `@yovopayments/checkout` package from yovo. If the user already has the package or a vendored shell from yovo, continue.
+The package is a thin browser loader. By default it loads the checkout UI from `https://js.yovo.de` (live vs sandbox from the publishable key). Prefer hosted checkout (`hosted.md`) only when the user wants a redirect, not because the package is missing.
 
 ## 1. Server: create an embedded session
 
@@ -82,7 +82,7 @@ checkout.mount("#checkout"); // selector or HTMLElement
 
 Sandbox vs live follows the publishable key passed to `loadYovo` (`pk_test_` / `pk_live_`).
 
-`loadYovo(pk, { scriptUrl, styleUrl })` lets you point at a vendored shell (only when yovo gives you one); by default it loads from `https://js.yovo.de/v1/checkout.js` (live) or `checkout.sandbox.js` (test keys).
+`loadYovo(pk, { scriptUrl, styleUrl })` overrides are for local/dev mirrors only. By default it loads from `https://js.yovo.de/v1/checkout.js` (live) or `checkout.sandbox.js` (test keys).
 
 Methods: `mount(target)`, `unmount()`, `destroy()`, `on(type, handler)` → returns an unsubscribe function.
 

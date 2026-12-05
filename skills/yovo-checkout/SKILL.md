@@ -32,7 +32,7 @@ Before writing code, inspect the project for existing yovo clients/SDKs (`@yovo/
 | Simplest, works everywhere (plugins, no-code, mobile web views) | `hosted` (default) | `url` → redirect | `success_url` (+ optional `cancel_url`) | `references/hosted.md` |
 | Shopper stays on your page, checkout inside your layout | `embedded` | `client_secret` → mount with `@yovopayments/checkout` | `return_url` | `references/embedded.md` |
 
-Default to **hosted** unless the user asks for an on-page form or the product clearly needs it. Before choosing embedded, confirm `@yovopayments/checkout` is installable (`npm view @yovopayments/checkout version`); if not, use hosted and tell the user why.
+Default to **hosted** unless the user asks for an on-page form or the product clearly needs it. For embedded, install with `npm i @yovopayments/checkout` and follow `references/embedded.md`.
 
 **URL field rule (enforced by the API):** hosted sessions take `success_url` and reject `return_url`; embedded sessions take `return_url` and reject `success_url`. Both expand `{CHECKOUT_SESSION_ID}`. Both must be absolute `https://` (plain `http://localhost` is accepted with test keys).
 

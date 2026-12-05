@@ -7,14 +7,14 @@
 | `@yovo/node` | Node.js / TypeScript server | `npm view @yovo/node version` | `references/sdk-node.md` |
 | `yovo` | Python 3.10+ server | `pip index versions yovo` | `references/sdk-python.md` |
 | `github.com/yovopayments/yovo-go` | Go 1.23+ server | `go list -m github.com/yovopayments/yovo-go@latest` | `references/sdk-go.md` |
-| `@yovopayments/checkout` | Browser loader for embedded checkout | `npm view @yovopayments/checkout version` | `yovo-checkout` → `references/embedded.md` |
+| `@yovopayments/checkout` | Browser loader for embedded checkout (`npm i @yovopayments/checkout`) | `npm view @yovopayments/checkout version` | `yovo-checkout` → `references/embedded.md` |
 
 ## Rules before adding an SDK
 
 1. **Check the project first.** If the repo already depends on `@yovo/node`, `yovo`, `github.com/yovopayments/yovo-go`, or `@yovopayments/checkout`, use it and read the matching reference file above.
 2. **Verify registry availability before adding a new dependency.** Run the status check in the table above. If the package is not published yet (or unreachable), **do not add it** to `package.json` / `requirements.txt` / `pyproject.toml` / `go.mod` — installs would fail.
 3. **Raw HTTP always works.** Every `/v1` feature works over plain HTTP using the minimal TypeScript or Python client in `references/authentication.md`.
-4. **If `@yovopayments/checkout` is unavailable**, default to hosted checkout (`yovo-checkout` → `references/hosted.md`) unless the user confirms they already have the package or vendored shell from yovo.
+4. **Embedded needs `@yovopayments/checkout`.** Install with `npm i @yovopayments/checkout`. If the user wants a redirect instead of an on-page form, use hosted checkout (`yovo-checkout` → `references/hosted.md`).
 5. **All official backend SDKs select the host from the secret key prefix** (`sk_test_` → `https://pay-sandbox.yovo.de/v1`, `sk_live_` → `https://pay.yovo.de/v1`), send `Yovo-Version: 2026-11-19` by default, and still require passing `publishableKey` / `publishable_key` / `WithPublishableKey` because `/v1` requires both key headers on every call.
 
 ## Endpoints currently outside the backend SDKs (use HTTP)
