@@ -14,7 +14,7 @@ description: >-
 license: MIT
 metadata:
   author: yovo
-  version: "1.1.0"
+  version: "1.2.0"
   api-version: "2026-11-19"
 ---
 
@@ -69,7 +69,9 @@ Content-Type: application/json
 | --- | --- | --- |
 | Subscribe a new customer | Subscription checkout session | `references/subscriptions.md` |
 | Add a second subscription for a customer with a saved card | `POST /subscriptions` | `references/subscriptions.md` |
-| Upgrade/downgrade, change price or cadence | `PATCH /subscriptions/{id}` (applies next invoice, no proration) | `references/subscriptions.md` |
+| Upgrade/downgrade, change price or cadence | `PATCH /subscriptions/{id}` (`proration_behavior`; preview first) | `references/subscriptions.md` |
+| Free trial (cardless or with card) | `trial_period_days` / `trial_end` on create or `PATCH`; checkout uses `subscription_data` | `references/subscriptions.md` |
+| Preview plan-change charges / credits | `POST /subscriptions/{id}/preview` (same body as `PATCH`) | `references/subscriptions.md` |
 | Cancel now / at period end / undo | `POST …/cancel` (`cancel_at_period_end`) / `PATCH` | `references/subscriptions.md` |
 | Pause / resume | `POST …/pause` / `POST …/resume` | `references/subscriptions.md` |
 | Dunning, retry after card update, invoice list/PDF | Invoices | `references/invoices.md` |
@@ -82,13 +84,14 @@ Missing a sibling skill locally? Fetch from `https://raw.githubusercontent.com/y
 ## Rules specific to billing
 
 1. One subscription session = exactly one recurring line item. Bundles → one product priced for the bundle.
-2. Changes (`PATCH`) apply to the **next** invoice. There is no proration and no immediate charge. If a mid-period upgrade must be charged now, run a separate one-time checkout for the difference.
-3. Canceling never refunds. Refund explicitly if your policy requires it (`yovo-checkout` → `references/payments-and-refunds.md`).
-4. `PATCH` subscription `metadata` **replaces** the object; read, merge, then write. Customer `metadata` **merges**.
-5. Invoice webhooks only carry `subscriptionId`; you must have stored `sub_…` (or `cus_…`) on your account.
-6. Billing portal links are bearer URLs valid 30 minutes: mint on click, redirect immediately, only for the signed-in user's own `cus_…`.
-7. Interval units: `day`, `week`, `month`, `year`; `interval_count ≥ 1`.
-8. **Stop after two failed attempts:** if the same billing API call fails twice, read `code`, `message`, `param`, and `Request-Id` and adjust instead of retrying unchanged.
+2. Plan changes: set `proration_behavior` (`none` | `create_prorations` | `always_invoice`). Default = product's `proration_behavior`, else `none`. Downgrades credit unused time to `credit_balance` (minor units) on the subscription — never auto-refund via PSP; credit applies to future invoices. Use `POST /subscriptions/{id}/preview` (same body as `PATCH`) before committing. `always_invoice` can charge now; otherwise changes may apply on the next invoice.
+3. Trials: status `trial` (not `trialing`). `default_payment_method` optional while on trial (cardless trials); required for immediate paid subscriptions. Create accepts `trial_period_days` or `trial_end` (mutually exclusive when both non-null); checkout puts them under `subscription_data`; `PATCH` can change `trial_end` while still in trial (`"now"` ends it). Product recurring pricing may set default `trial_period_days`. Grant access per your policy on trial start; first charge on `invoice.paid` when trial ends (or `payment.paid` for paid checkout signup).
+4. Canceling never refunds. Open invoices stay collectible; yovo's automatic collector does not retry canceled/paused subs — merchants can still `POST /invoices/{id}/pay`. Refund explicitly if your policy requires it (`yovo-checkout` → `references/payments-and-refunds.md`).
+5. `PATCH` subscription `metadata` **replaces** the object; read, merge, then write. Customer `metadata` **merges**.
+6. Invoice webhooks only carry `subscriptionId`; you must have stored `sub_…` (or `cus_…`) on your account.
+7. Billing portal links are bearer URLs valid 30 minutes: mint on click, redirect immediately, only for the signed-in user's own `cus_…`.
+8. Interval units: `day`, `week`, `month`, `year`; `interval_count ≥ 1`.
+9. **Stop after two failed attempts:** if the same billing API call fails twice, read `code`, `message`, `param`, and `Request-Id` and adjust instead of retrying unchanged.
 
 ## Finish
 

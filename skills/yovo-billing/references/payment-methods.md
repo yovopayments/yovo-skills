@@ -11,11 +11,12 @@ Cards saved by subscription checkout, `mode: "setup"` sessions, or the billing p
  "type": "card",
  "customer": "cus_…",
  "card": { "brand": "visa", "last4": "4242", "exp_month": 3, "exp_year": 2028 },
+ "payment_account_reference": null,
  "created": 1710000400
 }
 ```
 
-`card` is `null` for non-card types.
+`card` is `null` for non-card types. `payment_account_reference` (Adyen PAR) is nullable; present when the processor returns it.
 
 ## Routes
 

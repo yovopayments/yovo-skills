@@ -97,9 +97,9 @@ try {
 | Resource | Methods |
 | --- | --- |
 | `yovo.checkout.sessions` | `create(params, opts)`, `retrieve(id, params?)`, `expire(id, opts)` |
-| `yovo.customers` | `create(params, opts)`, `retrieve(id)`, `update(id, params)`, `list(params?)` |
+| `yovo.customers` | `create(params, opts)`, `retrieve(id)`, `update(id, params)`, `list(params?)`, `delete(id)` / `del(id)` |
 | `yovo.products` | `create(params, opts)`, `retrieve(id)`, `list(params?)` |
-| `yovo.subscriptions` | `create(params, opts)`, `retrieve(id)`, `list(params?)`, `update(id, params)`, `cancel(id, { cancelAtPeriodEnd })`, `pause(id)`, `resume(id)` |
+| `yovo.subscriptions` | `create(params, opts)`, `retrieve(id)`, `list(params?)`, `update(id, params)`, `preview(id, params)`, `cancel(id, { cancelAtPeriodEnd })`, `pause(id)`, `resume(id)` |
 | `yovo.payments` | `retrieve(id)`, `list(params?)` |
 | `yovo.refunds` | `create(paymentId, params?, opts?)`, `retrieve(id)` |
 | `yovo.invoices` | `retrieve(id)`, `list(params?)`, `pay(id, opts?)`, `pdf(id)` |

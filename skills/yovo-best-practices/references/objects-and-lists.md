@@ -59,6 +59,7 @@ Only the fields you usually need. Unknown fields may appear; ignore them.
  "status": "paid", // processing | paid | refunded | disputed | failed | cancelled
  "amount": 4900, "currency": "eur",
  "customer": "cus_…", "checkout_session": "cs_…",
+ "payment_account_reference": null,
  "metadata": { "order_id": "order_123" },
  "created": 1710000400
 }

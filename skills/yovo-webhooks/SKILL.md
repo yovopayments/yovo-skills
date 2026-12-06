@@ -15,7 +15,7 @@ description: >-
 license: MIT
 metadata:
   author: yovo
-  version: "1.1.0"
+  version: "1.2.0"
   api-version: "2026-11-19"
 ---
 
@@ -54,6 +54,8 @@ POST /webhooks/yovo
 | `invoice.payment_failed` | Renewal charge failed; yovo retries | Dunning email, "update card" prompt; keep access (grace) |
 | `invoice.uncollectible` | Retries exhausted | **Revoke** access |
 | `subscription.canceled` | Subscription ended | **Revoke** at the right moment (see `yovo-billing`) |
+| `subscription.trial_will_end` | Trial ends within 3 days | Dunning / add-card reminder only |
+| `customer.deleted` | Customer removed via API | Drop local `cus_…` mapping |
 | `payment.refunded` / `refund.updated` | Money returned | Adjust/revoke per your policy |
 | `payment.dispute.created` | Chargeback opened | Flag order, notify ops; consider suspending |
 
@@ -75,6 +77,7 @@ Full catalog with payload fields: `references/event-catalog.md`.
     "currency": "eur",
     "checkoutSessionId": "cs_…",
     "customerId": "cus_…",
+    "paymentAccountReference": null,
     "metadata": { "order_id": "order_123" }
   }
 }

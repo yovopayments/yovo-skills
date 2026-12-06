@@ -24,6 +24,8 @@ Content-Type: application/json
 | `currency` | 3-letter code |
 | `interval_unit` | Recurring only: `day`, `week`, `month`, `year` |
 | `interval_count` | Recurring only: integer ≥ 1 |
+| `trial_period_days` | Recurring only: optional default trial length for new subs on this product |
+| `proration_behavior` | Recurring only: optional default `none` \| `create_prorations` \| `always_invoice` for plan changes on this product |
 
 Routes: `POST /products`, `GET /products` (filter `active=true|false`, `created[...]`), `GET /products/{id}`.
 
@@ -65,8 +67,11 @@ Content-Type: application/json
 | `GET /customers` | List (`created[...]`, `limit`, `starting_after`) |
 | `GET /customers/{id}` | Retrieve |
 | `PATCH /customers/{id}` | Update `email`, `name`, `metadata` (metadata keys **merge**) |
+| `DELETE /customers/{id}` | Delete customer (see below) |
 
-There is no delete. When a user changes email in your app, `PATCH` the customer's email so hosted pages and the portal stay consistent.
+`DELETE /customers/{id}` returns `{ "id": "cus_…", "object": "customer", "deleted": true }`. Side effects: cancels live subscriptions (`subscription.canceled`); removes saved PMs (best-effort vault delete); expires open checkout sessions; deletes the customer row (invoices/payments/subscriptions history keeps rows with `customer_id` null); emits `customer.deleted`. Irreversible — use for GDPR/account erasure workflows, not routine email changes.
+
+When a user changes email in your app, `PATCH` the customer's email so hosted pages and the portal stay consistent.
 
 ### Get-or-create helper
 
