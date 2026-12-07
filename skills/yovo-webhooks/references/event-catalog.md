@@ -39,8 +39,11 @@ Rules that apply to all events:
 
 ```json
 { "id": "pay_…", "status": "paid", "amount": 4900, "currency": "eur",
- "checkoutSessionId": "cs_…", "customerId": "cus_…", "metadata": { "order_id": "order_123" } }
+ "checkoutSessionId": "cs_…", "customerId": "cus_…", "paymentAccountReference": null,
+ "metadata": { "order_id": "order_123" } }
 ```
+
+`paymentAccountReference` (Adyen PAR) is nullable on payment webhooks when the processor returns it.
 
 `metadata` is the session's metadata. `checkoutSessionId` is `null` for payments that did not come from a checkout session (for example a subscription invoice being collected). Handle renewals on `invoice.paid`; in a `payment.paid` handler, ignore payments you cannot match to one of your orders instead of failing.
 
@@ -88,17 +91,19 @@ A disputed payment cannot be refunded. Evidence is handled in the yovo dashboard
 | `subscription.canceled` | Ended (immediately or at period end) | Revoke access (now, or keep until `currentPeriodEnd` if already paid) |
 | `subscription.paused` | No invoices while paused | Suspend or keep per your policy |
 | `subscription.resumed` | Back on schedule; next invoice due immediately | Wait for `invoice.paid` before restoring paid features |
+| `subscription.trial_will_end` | Trial ends within 3 days (once per trial) | Remind to add/update card; do not revoke solely on this event |
 
 `data`:
 
 ```json
 { "id": "sub_…", "status": "active", "customerId": "cus_…", "productId": "prod_…",
  "amount": 2900, "currency": "eur", "intervalUnit": "month", "intervalCount": 1,
+ "trialStart": null, "trialEnd": null, "creditBalance": 0,
  "installment": null, "currentPeriodEnd": 1712592000, "nextInvoiceAt": 1712592000,
  "metadata": { "account_id": "acct_42" } }
 ```
 
-`status`: `pending_activation` | `active` | `past_due` | `paused` | `canceled`. `installment` is non-null for installment plans. `metadata` is the subscription's metadata (set it on `POST /subscriptions` or `PATCH`).
+`status`: `pending_activation` | `trial` | `active` | `past_due` | `paused` | `canceled`. `installment` is non-null for installment plans. `metadata` is the subscription's metadata (set it on `POST /subscriptions` or `PATCH`).
 
 ## Invoices (renewals)
 
@@ -124,8 +129,9 @@ Invoice payloads identify the subscription only. `customerId` is `null` and `met
 | --- | --- |
 | `customer.created` | Created by checkout (from the shopper's email) or `POST /customers` |
 | `customer.updated` | Email/name/metadata changed, or `POST /customers` matched an existing email |
+| `customer.deleted` | `DELETE /customers/{id}` succeeded. Drop local `cus_…` mapping; history objects may still reference the id with null customer |
 
-`data`: `{ "id": "cus_…", "object": "customer", "email": "…", "name": "…", "metadata": { }, "created": 1710000000 }`
+`data`: `{ "id": "cus_…", "object": "customer", "email": "…", "name": "…", "metadata": { }, "created": 1710000000 }` (`customer.deleted` carries the last-known snapshot before delete)
 
 ## Saved payment methods
 
@@ -134,7 +140,7 @@ Invoice payloads identify the subscription only. `customerId` is `null` and `met
 | `payment_method.attached` | Card saved (subscription checkout, `mode: "setup"`, billing portal) |
 | `payment_method.detached` | Card removed (`POST /payment_methods/{id}/detach` or portal) |
 
-`data`: `{ "id": "pm_…", "object": "payment_method", "type": "card", "customer": "cus_…", "card": { "brand": "visa", "last4": "4242", "exp_month": 3, "exp_year": 2028 } }`
+`data`: `{ "id": "pm_…", "object": "payment_method", "type": "card", "customer": "cus_…", "paymentAccountReference": null, "card": { "brand": "visa", "last4": "4242", "exp_month": 3, "exp_year": 2028 } }`
 
 ## Test
 
@@ -149,8 +155,8 @@ Invoice payloads identify the subscription only. `customerId` is `null` and `met
 | One-time payments | `payment.paid`, `payment.processing`, `payment.failed`, `checkout.session.expired` |
 | + refunds | add `refund.created`, `refund.updated` |
 | + disputes | add `payment.dispute.created`, `payment.dispute.closed` |
-| Subscriptions | add `subscription.created`, `subscription.updated`, `subscription.canceled`, `subscription.paused`, `subscription.resumed`, `invoice.paid`, `invoice.payment_failed`, `invoice.uncollectible`, `invoice.voided` |
+| Subscriptions | add `subscription.created`, `subscription.updated`, `subscription.canceled`, `subscription.paused`, `subscription.resumed`, `subscription.trial_will_end`, `invoice.paid`, `invoice.payment_failed`, `invoice.uncollectible`, `invoice.voided` |
 | Saved-card UI | add `payment_method.attached`, `payment_method.detached` |
-| CRM sync | add `customer.created`, `customer.updated` |
+| CRM sync | add `customer.created`, `customer.updated`, `customer.deleted` |
 
 Omitting `enabled_events` subscribes to every type that exists **at creation time**; types added later must be added with `PATCH`.

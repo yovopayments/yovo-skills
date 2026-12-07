@@ -109,4 +109,4 @@ try {
 | `yovo.promotionCodes` | `create(params, opts?)`, `retrieve(id)`, `list(params?)` |
 | `yovo.webhooks` | `constructEvent(rawBody, sigHeader, secret, toleranceSeconds?)` |
 
-Not in `@yovopayments/node` yet — call over HTTP (`references/authentication.md`): `GET /refunds`, `PATCH /promotion_codes/{id}`, `/checkout/styles`, `/events` + `/events/{id}/resend`, `POST /webhook_endpoints/{id}/test`.
+Not in `@yovopayments/node` yet — call over HTTP (`references/authentication.md`): `DELETE /customers/{id}`, `POST /subscriptions/{id}/preview`, `GET /refunds`, `PATCH /promotion_codes/{id}`, `/checkout/styles`, `/events` + `/events/{id}/resend`, `POST /webhook_endpoints/{id}/test`.

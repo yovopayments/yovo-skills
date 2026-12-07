@@ -215,15 +215,24 @@ def yovo_webhook(request):
 Prefer the official SDK (`github.com/yovopayments/yovo-go`):
 
 ```go
-import "github.com/yovopayments/yovo-go"
+package handlers
 
-raw, _ := io.ReadAll(http.MaxBytesReader(w, r.Body, 1<<20))
-event, err := yovo.ConstructEvent(raw, r.Header.Get("Yovo-Signature"), secret)
-if err != nil {
-	http.Error(w, "invalid signature", http.StatusBadRequest)
-	return
+import (
+	"io"
+	"net/http"
+
+	yovo "github.com/yovopayments/yovo-go"
+)
+
+func YovoWebhook(w http.ResponseWriter, r *http.Request, secret string) {
+	raw, _ := io.ReadAll(http.MaxBytesReader(w, r.Body, 1<<20))
+	event, err := yovo.ConstructEvent(raw, r.Header.Get("Yovo-Signature"), secret)
+	if err != nil {
+		http.Error(w, "invalid signature", http.StatusBadRequest)
+		return
+	}
+	_ = event // event.Type, event.UnmarshalData(&payload)
 }
-// event.Type, event.UnmarshalData(&payload)
 ```
 
 Hand-rolled verifier (same algorithm the SDK uses):

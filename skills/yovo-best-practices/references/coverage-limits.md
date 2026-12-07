@@ -10,9 +10,9 @@ Use this before writing code against an endpoint, field, or event. If something 
 | Checkout sessions | `POST /checkout/sessions`, `GET /checkout/sessions/{id}`, `POST /checkout/sessions/{id}/expire` |
 | Payments | `GET /payments`, `GET /payments/{id}` |
 | Refunds | `POST /payments/{id}/refund`, `GET /refunds`, `GET /refunds/{id}` |
-| Customers | `POST /customers` (upsert by email), `GET /customers`, `GET /customers/{id}`, `PATCH /customers/{id}` |
+| Customers | `POST /customers` (upsert by email), `GET /customers`, `GET /customers/{id}`, `PATCH /customers/{id}`, `DELETE /customers/{id}` |
 | Products | `POST /products`, `GET /products`, `GET /products/{id}` |
-| Subscriptions | `POST /subscriptions`, `GET /subscriptions`, `GET /subscriptions/{id}`, `PATCH /subscriptions/{id}`, `POST /subscriptions/{id}/cancel`, `/pause`, `/resume` |
+| Subscriptions | `POST /subscriptions`, `GET /subscriptions`, `GET /subscriptions/{id}`, `PATCH /subscriptions/{id}`, `POST /subscriptions/{id}/preview`, `POST /subscriptions/{id}/cancel`, `/pause`, `/resume` |
 | Invoices | `GET /invoices`, `GET /invoices/{id}`, `GET /invoices/{id}/pdf`, `POST /invoices/{id}/pay` |
 | Payment methods | `GET /payment_methods?customer=`, `GET /payment_methods/{id}`, `POST /payment_methods/{id}/detach` |
 | Billing portal | `POST /billing_portal/sessions` |
@@ -31,9 +31,8 @@ Webhook event types: see the `yovo-webhooks` skill (`references/event-catalog.md
 | Server-side card collection / raw card numbers on `/v1` | Not allowed | Hosted or embedded checkout, `mode: "setup"` |
 | `POST /payment_methods` / attach | Not available | `mode: "setup"` session or billing portal |
 | `PATCH /products/{id}`, archive/delete product | Not available | Create a new product; old subscriptions keep theirs |
-| `DELETE /customers/{id}` | Not available | Keep the customer; update metadata |
 | `GET /promotion_codes/{id}`, delete promo code | Not available | List with filters; `PATCH { active: false }` to retire |
-| Proration / immediate charge on plan change | Changes apply to the next invoice only | Refund or a separate checkout if you need an immediate charge |
+| Automatic PSP refund on downgrade | Not available | Downgrades credit `credit_balance` on the subscription; use `proration_behavior` + `POST …/preview`; explicit refund API if needed |
 | Invoice void/create via API | Not available | Subscription lifecycle drives invoices |
 | Dispute evidence / dispute objects | Only `payment.dispute.created` / `.closed` events | Handle evidence in the yovo dashboard |
 | Payouts, balances, platform fees, splits, KYC | Not part of the public API | yovo dashboard |
