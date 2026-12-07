@@ -25,7 +25,7 @@ Content-Type: application/json
 | `interval_unit` | Recurring only: `day`, `week`, `month`, `year` |
 | `interval_count` | Recurring only: integer ≥ 1 |
 | `trial_period_days` | Recurring only: optional default trial length for new subs on this product |
-| `proration_behavior` | Recurring only: optional default for plan changes (`none` \| `create_prorations` \| `always_invoice`). Used when `PATCH` omits `proration_behavior`; else engine falls back to `none` |
+| `proration_behavior` | Recurring only: optional default for plan changes (`none` \| `create_prorations` \| `always_invoice`). Effective value = request `proration_behavior` when set; else this product default; else `none` |
 
 Routes: `POST /products`, `GET /products` (filter `active=true|false`, `created[...]`), `GET /products/{id}`.
 

@@ -110,11 +110,11 @@ Fields: `default_payment_method`, `cancel_at_period_end`, `product` (or `price` 
 
 Effective `proration_behavior`: request → product `pricing.proration_behavior` → `none`.
 
-Mid-period lines: unused old plan (credit) + remaining new plan (charge). Cadence change credits unused old period, charges a full new period, resets the billing anchor, and invoices now.
+When proration is enabled (`create_prorations` / `always_invoice`): mid-period lines are unused old plan (credit) + remaining new plan (charge). A cadence change then credits unused old period, charges a full new period, resets the billing anchor, and invoices now. With `none`, there is no mid-period math — new price/cadence/product starts on the next invoice, with no unused-time credit and no immediate invoice.
 
 | `proration_behavior` | Effect |
 | --- | --- |
-| `none` | New price/cadence/product on the **next** invoice only; no proration lines now |
+| `none` | New price/cadence/product on the **next** invoice only. No proration lines, no unused-time credit, no `credit_balance` change now. |
 | `create_prorations` | Queue proration lines for the next invoice (cadence reset invoices now); no auto card refund |
 | `always_invoice` | Same math; invoice net due now; net credit → `credit_balance` |
 
