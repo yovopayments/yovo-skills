@@ -90,7 +90,7 @@ Concept map (do not assume identical field names — check the `yovo-*` referenc
 | Secret key only on server calls | Secret **and** publishable key on every server call |
 | Customer self-serve portal | Billing portal (`/billing_portal/sessions`, 30-minute links) |
 | Save-card-without-charge flow | `mode: "setup"` checkout session |
-| Mid-period proration | Optional via `proration_behavior`; default `none` credits downgrades to `credit_balance` (not PSP refunds); `POST /subscriptions/{id}/preview` before `PATCH` |
+| Mid-period proration | Optional via `proration_behavior`; product default applies first, else `none` (downgrades credit `credit_balance`, not PSP refunds); `POST /subscriptions/{id}/preview` before `PATCH` |
 | Local webhook forwarding CLI | Local `scripts/send-test-event.mjs` first, then tunnel (`ngrok`/`cloudflared`) + `POST /webhook_endpoints/{id}/test` |
 
 Keep both providers behind one internal interface during migration. Existing subscriptions on the old provider keep billing there until customers re-subscribe or are migrated (card data cannot be moved by the agent — that is a provider-side process the merchant must arrange).

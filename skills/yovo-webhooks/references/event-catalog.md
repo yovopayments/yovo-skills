@@ -129,7 +129,7 @@ Invoice payloads identify the subscription only. `customerId` is `null` and `met
 | --- | --- |
 | `customer.created` | Created by checkout (from the shopper's email) or `POST /customers` |
 | `customer.updated` | Email/name/metadata changed, or `POST /customers` matched an existing email |
-| `customer.deleted` | `DELETE /customers/{id}` succeeded | Drop local `cus_…` mapping; history objects may still reference the id with null customer |
+| `customer.deleted` | `DELETE /customers/{id}` succeeded. Drop local `cus_…` mapping; history objects may still reference the id with null customer |
 
 `data`: `{ "id": "cus_…", "object": "customer", "email": "…", "name": "…", "metadata": { }, "created": 1710000000 }` (`customer.deleted` carries the last-known snapshot before delete)
 

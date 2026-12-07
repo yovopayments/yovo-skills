@@ -28,14 +28,16 @@ Before writing code, inspect the project for existing user/account tables, billi
 
 | Moment | Started by | Grant access on |
 | --- | --- | --- |
+| Trial starts | `subscription.created` / `.updated` with `status: "trial"` (and `trial_end`) | Set `paid_through = trial_end` (same access check; unpaid window) |
 | First period, signup via checkout | `mode: "subscription"` session | `payment.paid` |
 | First period, created server-side | `POST /subscriptions` | `invoice.paid` |
 | Every renewal | Invoice from the schedule | `invoice.paid` |
 | Renewal failed, yovo retrying | `invoice.payment_failed` | Keep access during your grace period; prompt card update |
 | Retries exhausted | `invoice.uncollectible` | Revoke |
+| Trial ends without payment | `trial_end` passes / first invoice fails | Access ends when `paid_through` expires; do not extend until `invoice.paid` |
 | Canceled | `subscription.canceled` | Revoke (immediately, or at the end of the already-paid period) |
 
-Store a `paid_through` timestamp per account and move it forward on paid signals; check `paid_through > now()` for access. `status: "active"` alone is not proof of payment. Implementation: `yovo-webhooks` → `references/fulfillment.md`.
+Store a `paid_through` timestamp per account and move it forward on paid signals **and** on trial start (`paid_through = trial_end`). Access check stays `paid_through > now()`. Do not gate on `status === "trial"` or `status === "active"` alone. Implementation: `yovo-webhooks` → `references/fulfillment.md`.
 
 ## Standard SaaS integration (recommended shape)
 
@@ -70,7 +72,7 @@ Content-Type: application/json
 | Subscribe a new customer | Subscription checkout session | `references/subscriptions.md` |
 | Add a second subscription for a customer with a saved card | `POST /subscriptions` | `references/subscriptions.md` |
 | Upgrade/downgrade, change price or cadence | `PATCH /subscriptions/{id}` (`proration_behavior`; preview first) | `references/subscriptions.md` |
-| Free trial (cardless or with card) | `trial_period_days` / `trial_end` on create or `PATCH`; checkout uses `subscription_data` | `references/subscriptions.md` |
+| Free trial (cardless or with card) | `trial_period_days` / `trial_end` on create; checkout uses `subscription_data`. `PATCH` changes only `trial_end`. | `references/subscriptions.md` |
 | Preview plan-change charges / credits | `POST /subscriptions/{id}/preview` (same body as `PATCH`) | `references/subscriptions.md` |
 | Cancel now / at period end / undo | `POST …/cancel` (`cancel_at_period_end`) / `PATCH` | `references/subscriptions.md` |
 | Pause / resume | `POST …/pause` / `POST …/resume` | `references/subscriptions.md` |
@@ -85,7 +87,7 @@ Missing a sibling skill locally? Fetch from `https://raw.githubusercontent.com/y
 
 1. One subscription session = exactly one recurring line item. Bundles → one product priced for the bundle.
 2. Plan changes: set `proration_behavior` (`none` | `create_prorations` | `always_invoice`). Default = product's `proration_behavior`, else `none`. Downgrades credit unused time to `credit_balance` (minor units) on the subscription — never auto-refund via PSP; credit applies to future invoices. Use `POST /subscriptions/{id}/preview` (same body as `PATCH`) before committing. `always_invoice` can charge now; otherwise changes may apply on the next invoice.
-3. Trials: status `trial` (not `trialing`). `default_payment_method` optional while on trial (cardless trials); required for immediate paid subscriptions. Create accepts `trial_period_days` or `trial_end` (mutually exclusive when both non-null); checkout puts them under `subscription_data`; `PATCH` can change `trial_end` while still in trial (`"now"` ends it). Product recurring pricing may set default `trial_period_days`. Grant access per your policy on trial start; first charge on `invoice.paid` when trial ends (or `payment.paid` for paid checkout signup).
+3. Trials: status `trial` (not `trialing`). `default_payment_method` optional while on trial (cardless trials); required for immediate paid subscriptions. Create accepts `trial_period_days` or `trial_end` (mutually exclusive when both non-null); checkout puts them under `subscription_data`; `PATCH` can change `trial_end` while still in trial (`"now"` ends it). Product recurring pricing may set default `trial_period_days`. On trial start, set `paid_through = trial_end` so the usual `paid_through > now()` check covers the unpaid window; when the trial ends without payment, access expires with that timestamp until `invoice.paid` / `payment.paid` extends it.
 4. Canceling never refunds. Open invoices stay collectible; yovo's automatic collector does not retry canceled/paused subs — merchants can still `POST /invoices/{id}/pay`. Refund explicitly if your policy requires it (`yovo-checkout` → `references/payments-and-refunds.md`).
 5. `PATCH` subscription `metadata` **replaces** the object; read, merge, then write. Customer `metadata` **merges**.
 6. Invoice webhooks only carry `subscriptionId`; you must have stored `sub_…` (or `cus_…`) on your account.

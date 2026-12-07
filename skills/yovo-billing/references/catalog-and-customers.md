@@ -69,7 +69,7 @@ Content-Type: application/json
 | `PATCH /customers/{id}` | Update `email`, `name`, `metadata` (metadata keys **merge**) |
 | `DELETE /customers/{id}` | Delete customer (see below) |
 
-`DELETE /customers/{id}` returns `{ "id": "cus_…", "object": "customer", "deleted": true }`. Side effects: cancels live subscriptions (`subscription.canceled`); removes saved PMs (best-effort vault delete); expires open checkout sessions; deletes the customer row (invoices/payments/subscriptions history keeps rows with `customer_id` null); emits `customer.deleted`. Irreversible — use for GDPR/account erasure workflows, not routine email changes.
+`DELETE /customers/{id}` returns `{ "id": "cus_…", "object": "customer", "deleted": true }`. Side effects: cancels live subscriptions (`subscription.canceled`); removes saved PMs (best-effort vault delete — a PM can remain if vault deletion fails); expires open checkout sessions; deletes the customer row (invoices/payments/subscriptions history keeps rows with `customer_id` null); emits `customer.deleted` with the last-known `email`/`name` (Events API retains events for 30 days). Irreversible — use for GDPR/account erasure workflows, not routine email changes. Plan for residual vault tokens and the retained delete event when scrubbing PII.
 
 When a user changes email in your app, `PATCH` the customer's email so hosted pages and the portal stay consistent.
 

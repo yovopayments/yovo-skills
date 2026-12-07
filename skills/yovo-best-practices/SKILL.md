@@ -13,7 +13,7 @@ description: >-
 license: MIT
 metadata:
   author: yovo
-  version: "1.1.0"
+  version: "1.2.0"
   api-version: "2026-11-19"
 ---
 
