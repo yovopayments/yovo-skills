@@ -13,7 +13,7 @@ description: >-
 license: MIT
 metadata:
   author: yovo
-  version: "1.2.0"
+  version: "1.2.1"
   api-version: "2026-11-19"
 ---
 
@@ -64,8 +64,8 @@ Only audit areas the codebase actually implements. Do not invent findings you ca
 ### Subscriptions & billing (high / medium)
 
 - Granting access solely on `subscription_status === "active"` instead of tracking `paid_through > now()` moved forward only on `payment.paid` / `invoice.paid`.
-- Assuming `PATCH /subscriptions/{id}` auto-refunds on downgrade or uses status `trialing` (status is `trial`; downgrades add `credit_balance`, not PSP refunds — use `proration_behavior` and `POST …/preview`).
-- Assuming plan changes always apply only on the next invoice without checking `proration_behavior` (`always_invoice` can charge now).
+- Assuming `PATCH /subscriptions/{id}` auto-refunds on downgrade or uses status `trialing` (status is `trial`; unused time → queued lines / `credit_balance`, not PSP refunds — use `product` or amount/interval + `proration_behavior` and `POST …/preview`).
+- Assuming plan changes only credit unused time or always defer to the next invoice (upgrades also charge remaining/full new time; `always_invoice` / cadence reset can bill now).
 - Assuming `PATCH /subscriptions/{id}` merges `metadata` (it replaces; customer `PATCH` merges).
 - Minting billing portal links ahead of time or without verifying the signed-in user owns that `cus_…`.
 - Calling non-existent endpoints (`POST /payments`, `PATCH /products/{id}`, `POST /payment_methods`) — cross-check `yovo-best-practices` → `references/coverage-limits.md`.

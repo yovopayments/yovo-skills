@@ -32,7 +32,8 @@ Webhook event types: see the `yovo-webhooks` skill (`references/event-catalog.md
 | `POST /payment_methods` / attach | Not available | `mode: "setup"` session or billing portal |
 | `PATCH /products/{id}`, archive/delete product | Not available | Create a new product; old subscriptions keep theirs |
 | `GET /promotion_codes/{id}`, delete promo code | Not available | List with filters; `PATCH { active: false }` to retire |
-| Automatic PSP refund on downgrade | Not available | Downgrades credit `credit_balance` on the subscription; use `proration_behavior` + `POST …/preview`; explicit refund API if needed |
+| Automatic PSP refund on downgrade | Not available | Unused time → queued proration lines / `credit_balance`; never auto card refund. Set `proration_behavior`, optional `product` + `proration_date`; preview with `POST /subscriptions/{id}/preview`; explicit refund API if needed |
+| Assuming plan change only credits (no upgrade charge) | Incomplete | Mid-period math also charges remaining (or full) new-plan time; `always_invoice` / cadence reset can bill now |
 | Invoice void/create via API | Not available | Subscription lifecycle drives invoices |
 | Dispute evidence / dispute objects | Only `payment.dispute.created` / `.closed` events | Handle evidence in the yovo dashboard |
 | Payouts, balances, platform fees, splits, KYC | Not part of the public API | yovo dashboard |
