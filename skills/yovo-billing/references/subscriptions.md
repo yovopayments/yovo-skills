@@ -103,20 +103,28 @@ No saved card? Collect one with a setup session (`yovo-checkout` → `setup-mode
 PATCH {API_BASE}/subscriptions/sub_…
 Content-Type: application/json
 
-{ "amount": 3900, "proration_behavior": "create_prorations" }
+{ "product": "prod_…", "proration_behavior": "create_prorations" }
 ```
 
-Fields: `default_payment_method`, `cancel_at_period_end`, `amount`, `interval_unit`, `interval_count`, `trial_end` (while status is `trial`; `"now"` ends trial immediately), `proration_behavior`, `proration_date`, `metadata`.
+Fields: `default_payment_method`, `cancel_at_period_end`, `product` (or `price` alias for same `prod_…`), `amount`, `interval_unit`, `interval_count`, `trial_end` (while status is `trial`; `"now"` ends trial immediately), `proration_behavior`, `proration_date`, `metadata`.
 
-`proration_behavior`: `none` | `create_prorations` | `always_invoice`. Default = product's `proration_behavior`, else `none`.
+Effective `proration_behavior`: request → product `pricing.proration_behavior` → `none`.
 
-- Downgrades / unused time → increase `credit_balance` (not PSP refund). Credit applies on future invoices.
-- `create_prorations` / `always_invoice` may add proration lines or charge now; `none` defers price change and uses credit accounting as applicable.
+Mid-period lines: unused old plan (credit) + remaining new plan (charge). Cadence change credits unused old period, charges a full new period, resets the billing anchor, and invoices now.
+
+| `proration_behavior` | Effect |
+| --- | --- |
+| `none` | New price/cadence/product on the **next** invoice only; no proration lines now |
+| `create_prorations` | Queue proration lines for the next invoice (cadence reset invoices now); no auto card refund |
+| `always_invoice` | Same math; invoice net due now; net credit → `credit_balance` |
+
+- Preview the same body with `POST /subscriptions/{id}/preview` before `PATCH`.
+- `proration_date` optional; must fall inside the current billing period (default now).
 - New `default_payment_method` must belong to the same customer.
 - `metadata` replaces the whole object.
 - Fires `subscription.updated`.
 
-Upgrade/downgrade pattern (Pro → Business): preview first, then `PATCH`. Decide whether new features start now or at period boundary. Do not assume automatic refunds on downgrade — only `credit_balance`.
+Upgrade/downgrade: preview first, then `PATCH` with `product` (preferred catalog swap) or `amount` / interval. Do not assume PSP refunds — only queued lines / `credit_balance`.
 
 ## Preview (before PATCH)
 
@@ -124,7 +132,7 @@ Upgrade/downgrade pattern (Pro → Business): preview first, then `PATCH`. Decid
 POST {API_BASE}/subscriptions/sub_…/preview
 Content-Type: application/json
 
-{ "amount": 3900, "proration_behavior": "create_prorations" }
+{ "product": "prod_…", "proration_behavior": "create_prorations" }
 ```
 
 Same body fields as `PATCH`. Response `object: "subscription.preview"`:
@@ -134,10 +142,10 @@ Same body fields as `PATCH`. Response `object: "subscription.preview"`:
 | `proration_behavior`, `proration_date` | What was simulated |
 | `currency` | Subscription currency |
 | `lines[]` | `description`, `amount`, `proration`, `period_start`, `period_end`, `product` |
-| `subtotal` | Sum of lines before credit |
+| `subtotal` | Signed sum of lines before credit application |
 | `credit_balance_available` | Current `credit_balance` on sub |
 | `credit_balance_applied` | Credit used in this preview |
-| `credit_added` | New credit from downgrade/unused time |
+| `credit_added` | New credit when net is unused-time surplus |
 | `amount_due_now` | Charge if applied now |
 | `queued_for_next_invoice` | Amount rolled to next invoice |
 | `next_renewal_amount` | Expected amount at next renewal |

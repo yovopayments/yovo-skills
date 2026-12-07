@@ -14,7 +14,7 @@ description: >-
 license: MIT
 metadata:
   author: yovo
-  version: "1.2.0"
+  version: "1.2.1"
   api-version: "2026-11-19"
 ---
 
@@ -71,7 +71,7 @@ Content-Type: application/json
 | --- | --- | --- |
 | Subscribe a new customer | Subscription checkout session | `references/subscriptions.md` |
 | Add a second subscription for a customer with a saved card | `POST /subscriptions` | `references/subscriptions.md` |
-| Upgrade/downgrade, change price or cadence | `PATCH /subscriptions/{id}` (`proration_behavior`; preview first) | `references/subscriptions.md` |
+| Upgrade/downgrade, change product/price/cadence | `PATCH /subscriptions/{id}` (`product` or amount/interval + `proration_behavior`; preview first) | `references/subscriptions.md` |
 | Free trial (cardless or with card) | `trial_period_days` / `trial_end` on create; checkout uses `subscription_data`. `PATCH` changes only `trial_end`. | `references/subscriptions.md` |
 | Preview plan-change charges / credits | `POST /subscriptions/{id}/preview` (same body as `PATCH`) | `references/subscriptions.md` |
 | Cancel now / at period end / undo | `POST …/cancel` (`cancel_at_period_end`) / `PATCH` | `references/subscriptions.md` |
@@ -86,7 +86,7 @@ Missing a sibling skill locally? Fetch from `https://raw.githubusercontent.com/y
 ## Rules specific to billing
 
 1. One subscription session = exactly one recurring line item. Bundles → one product priced for the bundle.
-2. Plan changes: set `proration_behavior` (`none` | `create_prorations` | `always_invoice`). Default = product's `proration_behavior`, else `none`. Downgrades credit unused time to `credit_balance` (minor units) on the subscription — never auto-refund via PSP; credit applies to future invoices. Use `POST /subscriptions/{id}/preview` (same body as `PATCH`) before committing. `always_invoice` can charge now; otherwise changes may apply on the next invoice.
+2. Plan changes (`PATCH`): effective `proration_behavior` = request → product `pricing.proration_behavior` → `none`. Mid-period math credits unused old time and charges remaining new time (full new period + anchor reset on cadence change). `create_prorations` queues lines for the next invoice (cadence reset invoices now); `always_invoice` bills net due now and can add net credit to `credit_balance`. Never auto-refunds via PSP. Swap plans with `product` (`price` alias) or patch `amount` / interval. Optional `proration_date` must fall in the current period. Preview with `POST /subscriptions/{id}/preview` (same body).
 3. Trials: status `trial` (not `trialing`). `default_payment_method` optional while on trial (cardless trials); required for immediate paid subscriptions. Create accepts `trial_period_days` or `trial_end` (mutually exclusive when both non-null); checkout puts them under `subscription_data`; `PATCH` can change `trial_end` while still in trial (`"now"` ends it). Product recurring pricing may set default `trial_period_days`. On trial start, set `paid_through = trial_end` so the usual `paid_through > now()` check covers the unpaid window; when the trial ends without payment, access expires with that timestamp until `invoice.paid` / `payment.paid` extends it.
 4. Canceling never refunds. Open invoices stay collectible; yovo's automatic collector does not retry canceled/paused subs — merchants can still `POST /invoices/{id}/pay`. Refund explicitly if your policy requires it (`yovo-checkout` → `references/payments-and-refunds.md`).
 5. `PATCH` subscription `metadata` **replaces** the object; read, merge, then write. Customer `metadata` **merges**.
