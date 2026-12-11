@@ -20,6 +20,7 @@
 | `cancel_url` | https URL | hosted | Optional "back" link. |
 | `customer` | `cus_…` | all | Required for `setup`. Attaches payment, subscription, and saved card to this customer; embedded shows their saved cards. |
 | `customer_email` | email | all | Prefills and locks the email field. Use when you know the email but have no `cus_…`. |
+| `locale` | `en` \| `de` \| `pl` (or BCP-47) | hosted (also stored for embedded) | Hosted: appended as `?locale=` on response `url`. Shopper/merchant can change the query to override. Omit → pay page default. |
 | `metadata` | object | all | Your keys; echoed on session, payment, and webhooks. Limits: 50 keys, key ≤ 40, value ≤ 500. |
 | `promotion_code` | string (code, e.g. `SAVE10`) | payment, subscription | Pre-applies a discount; invalid code fails the create. Alias: `discounts: [{ "promotion_code": "SAVE10" }]`. |
 | `allow_promotion_codes` | boolean | payment, subscription | Shows a code field to the shopper. Mutually exclusive with `promotion_code`/`discounts`. |
@@ -62,7 +63,8 @@ Inline recurring (subscription mode):
  "id": "cs_…",
  "object": "checkout.session",
  "ui_mode": "hosted",
- "url": "https://…",
+ "url": "https://…/pay/c/…?locale=en",
+ "locale": "en",
  "client_secret": "…",
  "mode": "payment",
  "status": "open",
