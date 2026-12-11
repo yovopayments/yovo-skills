@@ -37,6 +37,7 @@ export async function POST(req: Request) {
  success_url: `${process.env.APP_URL}/checkout/done?session_id={CHECKOUT_SESSION_ID}`,
  cancel_url: `${process.env.APP_URL}/cart`,
  customer_email: order.email ?? undefined,
+ locale: "en", // optional — stamps ?locale=en on session.url (overridable in the URL)
  metadata: { order_id: order.id },
  },
  { idempotencyKey: `order-${order.id}-checkout` },
