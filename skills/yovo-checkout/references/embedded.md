@@ -55,7 +55,7 @@ const checkout = await yovoJs.initEmbeddedCheckout({
  clientSecret,
  returnUrl, // must equal the session's return_url
  customerEmail: user?.email, // optional prefill
- // locale: "de", // optional: "en" | "de" | "pl" (or BCP-47). Omit to auto-detect.
+ // locale: "de", // optional: "en" | "de" | "pl" | "es" (or BCP-47). Omit to auto-detect.
  // redirectOnCompletion: "never", // stay on page and render success yourself
 });
 
@@ -77,7 +77,7 @@ checkout.mount("#checkout"); // selector or HTMLElement
 | `returnUrl` | Recommended | Same as session `return_url`; used for redirects after success and for 3DS/APM returns. `{CHECKOUT_SESSION_ID}` is replaced. |
 | `redirectOnCompletion` | No | `"always"` (default): emit `complete`, then navigate to `returnUrl`. `"never"`: emit `complete` and stay mounted. |
 | `customerEmail` | No | Prefill. If the session has no customer/email, the shopper enters it. |
-| `locale` | No | UI language: `en` \| `de` \| `pl` (or BCP-47 like `de-DE`). When omitted: browser language → timezone/country → `en`. |
+| `locale` | No | UI language: `en` \| `de` \| `pl` \| `es` (or BCP-47 like `de-DE`). When omitted: browser language → timezone/country → `en`. |
 | `onComplete` / `onError` | No | Shortcuts for `on("complete")` / `on("error")` |
 
 Sandbox vs live follows the publishable key passed to `loadYovo` (`pk_test_` / `pk_live_`).
