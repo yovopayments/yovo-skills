@@ -80,7 +80,7 @@ Then: webhook handler fulfills on `payment.paid` (`yovo-webhooks`), and `/checko
 | File | Contents |
 | --- | --- |
 | `references/hosted.md` | Full hosted flow in Next.js, Express, Python; success/cancel pages; expiry |
-| `references/embedded.md` | `@yovopayments/checkout` install, mount, events, React component, CSP/CORS, redirect handling |
+| `references/embedded.md` | `@yovopayments/checkout` install, mount, events, React component, Allowed origins, CSP/CORS, Apple Pay domain verification, redirect handling |
 | `references/setup-mode.md` | Saving and replacing cards, then using `pm_…` for subscriptions |
 | `references/sessions-api.md` | Every create field, validation rules, response fields, two clocks |
 | `references/promotion-codes.md` | Creating codes, pre-applied vs shopper-entered, subscriptions durations |

@@ -8,7 +8,7 @@ description: >-
   writing, modifying, testing, or debugging code that calls yovo, handles yovo
   webhooks, or mentions pk_test_/sk_test_ keys, cs_/pay_/sub_/inv_ ids, or
   Yovo-Signature. Read before specific yovo-* skills. NOT for: projects using
-  another payment processor (Stripe, Whop, Paddle, Adyen direct) with no
+  another payment processor (Stripe, Whop, Paddle) with no
   request to use or migrate to yovo.
 license: MIT
 metadata:

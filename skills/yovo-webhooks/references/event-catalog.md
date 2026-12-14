@@ -43,7 +43,7 @@ Rules that apply to all events:
  "metadata": { "order_id": "order_123" } }
 ```
 
-`paymentAccountReference` (Adyen PAR) is nullable on payment webhooks when the processor returns it.
+`paymentAccountReference` (PAR) is nullable on payment webhooks when the processor returns it.
 
 `metadata` is the session's metadata. `checkoutSessionId` is `null` for payments that did not come from a checkout session (for example a subscription invoice being collected). Handle renewals on `invoice.paid`; in a `payment.paid` handler, ignore payments you cannot match to one of your orders instead of failing.
 
