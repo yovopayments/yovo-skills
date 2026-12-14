@@ -59,7 +59,7 @@ Only audit areas the codebase actually implements. Do not invent findings you ca
 - Missing `Idempotency-Key` on money-moving creates (`POST /checkout/sessions`, `POST /payments/{id}/refund`, `POST /subscriptions`, `POST /customers`, `POST /invoices/{id}/pay`), or generating a fresh random UUID per retry attempt instead of deriving from a durable record ID.
 - Passing both `promotion_code` and `allow_promotion_codes: true` on the same session.
 - Calling internal `/pay/...` routes directly, or reusing an expired/completed `client_secret`.
-- Embedded checkout page hosted on a different origin than `return_url` (breaks CORS) or missing required CSP directives.
+- Embedded checkout page hosted on a different origin than `return_url`, origin missing from the API key's **Allowed origins**, missing required CSP directives (including `https://applepay.cdn-apple.com` / `https://pay.google.com` for wallets), or missing/wrong-provider `/.well-known/apple-developer-merchantid-domain-association` file when Apple Pay is enabled on embedded checkout.
 
 ### Subscriptions & billing (high / medium)
 

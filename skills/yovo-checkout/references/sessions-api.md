@@ -16,7 +16,7 @@
 | `ui_mode` | `hosted` \| `embedded` | all | Default `hosted`. |
 | `line_items` | array | payment, subscription | Required. `payment`: 1+ items. `subscription`: exactly 1 recurring item. All items same currency. Not used for `setup`. |
 | `success_url` | https URL | hosted | **Required for hosted; rejected for embedded.** `{CHECKOUT_SESSION_ID}` expanded. |
-| `return_url` | https URL | embedded | **Required for embedded; rejected for hosted.** `{CHECKOUT_SESSION_ID}` expanded. CORS origin for the component. |
+| `return_url` | https URL | embedded | **Required for embedded; rejected for hosted.** `{CHECKOUT_SESSION_ID}` expanded. Origin must be listed on the API key's Allowed origins (also CORS origin for the component). |
 | `cancel_url` | https URL | hosted | Optional "back" link. |
 | `customer` | `cus_…` | all | Required for `setup`. Attaches payment, subscription, and saved card to this customer; embedded shows their saved cards. |
 | `customer_email` | email | all | Prefills and locks the email field. Use when you know the email but have no `cus_…`. |

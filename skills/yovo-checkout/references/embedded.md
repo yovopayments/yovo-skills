@@ -148,10 +148,37 @@ Create a **new** session for each checkout attempt; do not reuse a `client_secre
 
 ## Page requirements
 
-- **Same origin as `return_url`** (CORS). Different subdomain = different origin.
-- **CSP:** allow the loader and payment frames. At minimum `script-src https://js.yovo.de`, `connect-src` and `frame-src` for the pay host matching your key mode (`https://pay-sandbox.yovo.de` or `https://pay.yovo.de`) and the card processor's checkout domains (Adyen: `https://checkoutshopper-test.adyen.com` for test, `https://checkoutshopper-live.adyen.com` for live), `style-src` for the loader stylesheet. If something does not render, read the browser console for CSP violations and add exactly the blocked origins.
+- **API key Allowed origins:** add every origin where you mount embedded checkout under **Developer Tools → API keys → Allowed origins** (`scheme://host[:port]`, e.g. `https://shop.example.com`). Live keys require `https://`; sandbox keys also allow `http://localhost` / `http://127.0.0.1`. `return_url`'s origin must be on this list, and the page must be hosted on that **same origin** (CORS). Different subdomain = different origin.
+- **CSP:** allow the loader, pay host, card processor, and wallets. At minimum:
+  - `script-src`: `https://js.yovo.de`, `https://applepay.cdn-apple.com`, `https://pay.google.com`
+  - `style-src`: `https://js.yovo.de`
+  - `connect-src` and `frame-src`: your pay host matching your key mode (`https://pay-sandbox.yovo.de` or `https://pay.yovo.de`), `https://js.yovo.de`, `https://checkoutshopper-test.adyen.com` (sandbox) or `https://checkoutshopper-live.adyen.com` (live), `https://applepay.cdn-apple.com`, `https://pay.google.com`
+  - `img-src` / `font-src` (if restricted): `https://*.adyen.com`, `https://*.adyenpayments.com`, `https://applepay.cdn-apple.com`, `https://pay.google.com`, `https://*.gstatic.com`
+  - If something does not render, read the browser console for CSP violations and add the blocked origins.
 - Don't wrap it in an `<iframe>` you control, and don't render it inside a `<form>` that submits on Enter.
 - 3-D Secure and some payment methods leave the page and come back to `returnUrl`; your return page must handle arriving fresh (read order status from your DB).
+
+## Apple Pay domain verification
+
+Hosted checkout runs on `pay.yovo.de` (already verified). Embedded checkout mounts on **your** origin, so Apple Pay requires you to host yovo's domain association file on every domain and subdomain that mounts it:
+
+1. **Download and host yovo's file first** — copy [`https://pay.yovo.de/.well-known/apple-developer-merchantid-domain-association`](https://pay.yovo.de/.well-known/apple-developer-merchantid-domain-association) unchanged to:
+   `https://<your-domain>/.well-known/apple-developer-merchantid-domain-association` (exact path, no extension).
+2. **Do not reuse a file from another PSP** — an existing file from Stripe, Mollie, PayPal, or your own Apple Merchant ID carries the wrong processor signature and will fail verification. Serve yovo's file on the checkout domain/subdomain.
+3. **Serving requirements:**
+   - `200 OK` over `HTTPS` (Apple Pay does not work on `http://localhost`).
+   - `Content-Type: text/plain` (configure your static host/Nginx/framework explicitly since the path has no extension).
+   - Never fall through to SPA `index.html`.
+   - Publicly accessible: no auth, bot/WAF challenge, or `301`/`302` redirect (including `www` ↔ apex).
+   - If firewalled, allow Apple's domain verification IPs and `out.adyen.com` (payment processor outbound).
+4. **Verify before registering the origin:**
+
+```bash
+curl -i https://<your-domain>/.well-known/apple-developer-merchantid-domain-association
+```
+
+   Confirm `200`, `content-type: text/plain`, and that the body starts with `7B227073704964223A223630433742464236` (matching `https://pay.yovo.de/.well-known/apple-developer-merchantid-domain-association`).
+5. **Add the origin in Developer Tools → API keys → Allowed origins** — saving an `https://` origin automatically registers it for Apple Pay. If the origin was added *before* the file was live, deploy the file and re-save the API key (or load embedded checkout once on that origin) to retry registration.
 
 ## Styling
 

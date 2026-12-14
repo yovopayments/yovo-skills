@@ -16,7 +16,7 @@ Cards saved by subscription checkout, `mode: "setup"` sessions, or the billing p
 }
 ```
 
-`card` is `null` for non-card types. `payment_account_reference` (Adyen PAR) is nullable; present when the processor returns it.
+`card` is `null` for non-card types. `payment_account_reference` (PAR) is nullable; present when the processor returns it.
 
 ## Routes
 
