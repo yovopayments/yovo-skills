@@ -12,10 +12,15 @@
     "check:snippets": "node scripts/check-snippets.mjs",
     "test": "node --test \"tests/*.test.mjs\"",
     "check": "npm run validate && npm run check:snippets && npm test",
-    "bump-version": "node scripts/bump-version.mjs"
+    "bump-version": "node scripts/bump-version.mjs",
+    "check:push": "npm run check",
+    "prepare": "lefthook install || true"
   },
   "repository": {
     "type": "git",
     "url": "https://github.com/yovopayments/yovo-skills.git"
+  },
+  "devDependencies": {
+    "lefthook": "^1.13.6"
   }
 }
