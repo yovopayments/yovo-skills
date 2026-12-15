@@ -1,0 +1,13 @@
+---
+description: Require local check:push before git push or opening a PR
+alwaysApply: true
+---
+
+# Pre-push / pre-PR checks
+
+Before `git push` or opening/updating a PR:
+
+1. Run `npm run check:push` from the repo root (Lefthook also enforces this on `git push`).
+2. If it fails: fix locally and re-run until green. Do **not** push red.
+3. Prefer fixing commits locally over iterating on GitHub Actions.
+4. Do **not** use `git push --no-verify` unless the user explicitly asks.
